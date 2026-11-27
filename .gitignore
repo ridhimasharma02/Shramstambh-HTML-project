@@ -1,0 +1,6 @@
+# Zip copies of the site (made for sharing, not needed in the repo)
+*.zip
+
+# Editor settings and Mac files
+.vscode/
+.DS_Store
