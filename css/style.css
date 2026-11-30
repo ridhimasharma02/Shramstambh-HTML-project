@@ -1,9 +1,9 @@
 /* ==========================================================================
    SHRAM STAMBH (श्रम स्तंभ) — stylesheet for every page
    A simple, plain look that is easy to read:
-   a blue header, a light-blue menu bar, plain white pages, black Arial text,
-   big headings, green buttons, big round radio buttons and a yellow focus
-   colour. Written by hand with HTML + CSS only (no JavaScript).
+   a blue header, a white menu bar, a grey page with every section in its own
+   white box, black Arial text, big headings, green buttons, big round radio
+   buttons and a yellow focus colour. Written by hand with HTML + CSS only (no JavaScript).
 
     1. Variables              7. Lists, notes and boxes   13. Footer
     2. Base text              8. Jobs page                14. Animations
@@ -35,6 +35,8 @@
   --grey-shadow: #929191;
   --border: #CECECE;
   --white: #FFFFFF;
+  --page-bg: #E6E8EB;         /* grey page background */
+  --footer-bg: #2B3036;       /* dark grey footer */
 
   --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
   --font-hi: "Mukta", "Noto Sans Devanagari", Arial, sans-serif;
@@ -54,7 +56,7 @@
 body {
   margin: 0;
   padding-bottom: 56px;                   /* room for the audio bar */
-  background-color: var(--white);
+  background-color: var(--page-bg);
   color: var(--text);
   font: 400 1.1875rem/1.32 var(--font);   /* 19px text, easy to read */
 }
@@ -195,8 +197,8 @@ address { font-style: normal; }
 
 /* the light-blue menu bar */
 .service-nav {
-  border-bottom: 1px solid var(--brand-line);
-  background-color: var(--brand-tint);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--white);
 }
 
 .service-nav ul {
@@ -266,35 +268,34 @@ address { font-style: normal; }
 
 /* 4. PAGE SECTIONS ======================================================== */
 
-/* every section is as wide as the screen, and the padding keeps the text
-   inside the same 960px column as the header (max() picks the bigger value) */
+.main { padding-top: 20px; }
+
+/* every section is a white box on the grey page.
+   min() keeps it 960px wide, or narrower on small screens */
 .page-head,
 .section,
 .thanks {
-  padding-left: max(var(--gutter), calc((100% - var(--page)) / 2));
-  padding-right: max(var(--gutter), calc((100% - var(--page)) / 2));
-}
-
-.page-head { padding-top: 30px; padding-bottom: 10px; }
-.section { padding-top: 20px; padding-bottom: 10px; }
-
-/* Adjacent sibling combinator (+): a grey line between two sections */
-.section + .section > .container {
-  padding-top: 30px;
-  border-top: 1px solid var(--border);
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  margin: 0 auto 20px;
+  padding: 25px 30px 10px;
+  border-radius: 8px;
+  background-color: var(--white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
 
 .container.narrow { max-width: 640px; }   /* two thirds of the page */
 
-/* Grid: when a page heading has a photo, the photo goes on the right */
+/* Grid: when a page heading has a photo, the photo goes on the left */
 .page-head:has(.page-photo) {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   grid-template-rows: auto auto auto 1fr;
   column-gap: 30px;
 }
 
-.page-head .page-photo { grid-column: 2; grid-row: 1 / -1; }
+.page-head:has(.page-photo) > * { grid-column: 2; }
+.page-head .page-photo { grid-column: 1; grid-row: 1 / -1; }
+.page-photo img { border-radius: 6px; }
 
 /* a heading with a "listen" button next to it */
 .section-top {
@@ -332,13 +333,15 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: repeat(5, auto) 1fr;
   column-gap: 30px;
-  padding-top: 40px;
-  padding-bottom: 30px;
+  padding-top: 35px;
+  padding-bottom: 25px;
   background-color: var(--brand);
   color: var(--white);
 }
 
-.masthead .intro-art { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+.masthead > * { grid-column: 2; }
+.masthead .intro-art { grid-column: 1; grid-row: 1 / -1; margin: 0; }
+.masthead .intro-art img { border-radius: 6px; }
 .masthead .greeting { margin-bottom: 10px; font-size: 1.5rem; }
 
 /* the start button: white with a blue arrow, drawn with clip-path */
@@ -458,8 +461,8 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
 /* "What do you need?": a grid of big links */
 .need-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-  gap: 0 30px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 15px;
   margin: 0 0 20px;
   padding: 0;
   list-style: none;
@@ -471,9 +474,38 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  padding: 15px 0 25px;
-  border-top: 1px solid var(--border);
+  padding: 15px 18px 18px;
+  border-radius: 6px;
+  background-color: var(--grey-bg);
 }
+
+/* Home page "How it works": the 3 steps sit in a row, with big numbers made by a CSS counter */
+[aria-labelledby="how-title"] .two-col { grid-template-columns: minmax(0, 1fr); }
+[aria-labelledby="how-title"] .simple-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+[aria-labelledby="how-title"] .simple-steps li { counter-increment: step; margin: 0; padding: 0; }
+[aria-labelledby="how-title"] .simple-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: var(--white);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+[aria-labelledby="how-title"] .checklist { columns: 2 18rem; column-gap: 30px; }
+[aria-labelledby="how-title"] .checklist li { break-inside: avoid; }
 
 .need-link { color: var(--text); text-decoration: none; }
 
@@ -577,19 +609,29 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
 
 /* 8. JOBS PAGE ============================================================ */
 
-/* Grid: filter on the left (one third), jobs on the right (two thirds) */
+/* Grid: the filter is a panel on top, the jobs are underneath */
 .filter-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 30px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
-.filters { padding: 0 15px 5px; background-color: var(--grey-bg); }
+/* the two filter groups sit side by side */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 30px;
+  padding: 0 20px 5px;
+  border-radius: 6px;
+  background-color: var(--grey-bg);
+}
 
 .filters-head {
-  margin: 0 -15px 15px;
-  padding: 10px 15px;
+  grid-column: 1 / -1;
+  margin: 0 -20px 15px;
+  padding: 10px 20px;
+  border-radius: 6px 6px 0 0;
   background-color: var(--border);
   font-size: 1.3125rem;
 }
@@ -601,8 +643,8 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
 .filter-group > legend [lang="hi"] { font-weight: 400; color: var(--secondary); }
 .radios { display: flex; flex-direction: column; gap: 8px; }
 
-/* Adjacent sibling combinator: the second group (cities) has two columns */
-.filter-group + .filter-group .radios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Adjacent sibling combinator: the second group (cities) has three columns */
+.filter-group + .filter-group .radios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .filter-group + .filter-group .radio:first-child { grid-column: 1 / -1; }   /* "All cities" gets a full row */
 
 .radio { display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -629,7 +671,7 @@ main:has(#city-ludhiana:checked) .ad:not([data-city="ludhiana"]) {
 }
 
 /* CSS counter: counts the jobs still shown (hidden ones are skipped) */
-.ads { counter-reset: shown; border-bottom: 1px solid var(--border); }
+.ads { counter-reset: shown; }
 .ad { counter-increment: shown; }
 .shown-count::before { content: counter(shown); }
 
@@ -637,12 +679,15 @@ main:has(#city-ludhiana:checked) .ad:not([data-city="ludhiana"]) {
 .jobs-found { order: -1; margin-bottom: 15px; font-weight: 700; }   /* written after the jobs, shown above */
 .jobs-found strong { text-decoration: underline; }
 
-/* each job is one row of a list, with a grey line above it */
+/* Grid: jobs in two columns, each job in its own box */
+.ads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+
 .ad {
   display: flex;
   flex-direction: column;
-  padding: 20px 0 25px;
-  border-top: 1px solid var(--border);
+  padding: 18px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 .ad-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
@@ -987,8 +1032,9 @@ input[type="checkbox"]:checked {
 .site-footer {
   margin-top: 30px;
   padding: 40px 0 25px;
-  border-top: 10px solid var(--brand);
-  background-color: var(--brand-tint);
+  border-top: 6px solid var(--brand);
+  background-color: var(--footer-bg);
+  color: #E6E8EB;
   font-size: 1rem;
 }
 
@@ -1000,13 +1046,15 @@ input[type="checkbox"]:checked {
 .foot-name {
   margin: 0 0 20px;
   padding-bottom: 15px;
-  border-bottom: 1px solid var(--brand-line);
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
   font-size: 1.3125rem;
   font-weight: 700;
   line-height: 1.1;
 }
 
-.site-footer a { color: var(--text); }
+.site-footer a { color: var(--white); }
+.site-footer a:hover { color: var(--white); }
+.site-footer a:focus-visible { color: var(--text); }
 .site-footer ul { margin: 0; padding: 0; list-style: none; }
 .site-footer li { margin-bottom: 10px; }
 .footer-helplines li { display: flex; justify-content: space-between; gap: 10px; }
@@ -1019,7 +1067,7 @@ input[type="checkbox"]:checked {
   gap: 5px 20px;
   margin-top: 25px;
   padding-top: 25px;
-  border-top: 1px solid var(--brand-line);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
 }
 
 .footer-bottom p { margin: 0; }
@@ -1059,17 +1107,23 @@ input[type="checkbox"]:checked {
   h2 { font-size: 2.25rem; }
   h3 { font-size: 1.5rem; }
   .lead { font-size: 1.5rem; }
-  .page-head { padding-top: 40px; }
 }
 
 /* tablets and phones: one column */
 @media (max-width: 768px) {
   .two-col,
   .filter-layout,
+  .filters,
+  .ads,
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
+
+  [aria-labelledby="how-title"] .simple-steps { grid-template-columns: minmax(0, 1fr); }
 
   .page-head:has(.page-photo),
   .masthead { display: block; }
+
+  .page-photo,
+  .masthead .intro-art { margin-bottom: 20px; }
 
   .page-photo,
   .masthead .intro-art { max-width: 480px; }
@@ -1091,6 +1145,12 @@ input[type="checkbox"]:checked {
 
   table { font-size: 1rem; }
   .ad-top { flex-wrap: wrap; }
+
+  .page-head,
+  .section,
+  .thanks { padding: 20px 16px 5px; }
+
+  .filter-group + .filter-group .radios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 

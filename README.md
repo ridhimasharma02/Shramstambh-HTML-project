@@ -48,7 +48,7 @@ The 25 Hindi clips in `media/say/` were made with the Hindi voice on macOS (Lekh
 
 ## Design
 
-We kept the look plain on purpose, because a lot of the people using it find reading hard: a blue header, a light blue menu, white pages, Arial at 19px, green buttons, big round radio buttons and a yellow outline when you move around with the keyboard. On the jobs page the filter sits on the left and the jobs on the right.
+We kept the look plain on purpose, because a lot of the people using it find reading hard: a blue header, a white menu, a grey background with every section in its own white box, Arial at 19px, green buttons, big round radio buttons and a yellow outline when you move around with the keyboard. On the jobs page the filter sits on top and the jobs show in two columns, and the footer is dark grey.
 
 ## Files
 
