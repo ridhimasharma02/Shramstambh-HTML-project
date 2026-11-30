@@ -1,6 +1,6 @@
 /* ==========================================================================
    SHRAM STAMBH (श्रम स्तंभ) — stylesheet for every page
-   Look based on the GOV.UK Design System (design-system.service.gov.uk):
+   A simple, plain look that is easy to read:
    a blue header, a light-blue menu bar, plain white pages, black Arial text,
    big headings, green buttons, big round radio buttons and a yellow focus
    colour. Written by hand with HTML + CSS only (no JavaScript).
@@ -56,7 +56,7 @@ body {
   padding-bottom: 56px;                   /* room for the audio bar */
   background-color: var(--white);
   color: var(--text);
-  font: 400 1.1875rem/1.32 var(--font);   /* 19px text, like GOV.UK */
+  font: 400 1.1875rem/1.32 var(--font);   /* 19px text, easy to read */
 }
 
 /* Attribute selector: Hindi text uses the Mukta font */
@@ -95,7 +95,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 3px; }
 /* Attribute selector: links to other websites get a small arrow */
 a[target="_blank"]::after { content: " ↗"; }
 
-/* the yellow GOV.UK focus style, for people who use a keyboard */
+/* a yellow focus style, for people who use a keyboard */
 a:focus-visible {
   outline: 3px solid transparent;
   background-color: var(--focus);
@@ -455,7 +455,7 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
 
 /* 7. LISTS, NOTES AND BOXES =============================================== */
 
-/* "What do you need?": a grid of big links, like the GOV.UK home page */
+/* "What do you need?": a grid of big links */
 .need-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
@@ -562,7 +562,7 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
 
 .video-frame video { width: 100%; aspect-ratio: 16 / 9; background-color: #000000; }
 
-/* description list drawn like a GOV.UK "summary list" */
+/* description list drawn as a simple list of rows */
 .safety-list { display: grid; grid-template-columns: 35% 1fr; margin-bottom: 30px; }
 
 .safety-list dt,
@@ -649,7 +649,7 @@ main:has(#city-ludhiana:checked) .ad:not([data-city="ludhiana"]) {
 .ad h3 { margin: 0 0 5px; font-size: 1.5rem; }
 .ad .employer { margin: 0; color: var(--secondary); }
 
-/* a red GOV.UK-style tag */
+/* a small red tag */
 .urgent {
   display: inline-block;
   margin-left: 6px;
@@ -758,7 +758,7 @@ legend [lang="hi"] { font-size: 0.85em; font-weight: 400; color: var(--secondary
 .optional { font-weight: 400; color: var(--secondary); }
 
 /* Flexbox "order": label, then hint, then error, then the box
-   (the same order as GOV.UK, even though the HTML has the hint after the box) */
+   (even though the HTML has the hint after the box) */
 .field > label { order: -3; }
 .field > .hint { order: -2; margin: 0; }
 .field > .error-msg { order: -1; }
@@ -814,7 +814,7 @@ input[type="file"]::file-selector-button {
   font-weight: 700;
 }
 
-/* big round radio buttons and square tick boxes, like GOV.UK.
+/* big round radio buttons and square tick boxes, easy to tap.
    appearance: none removes the browser's own small circle. */
 .options,
 .choice-grid { display: flex; flex-wrap: wrap; gap: 15px 30px; }
@@ -868,7 +868,7 @@ input[type="checkbox"]:checked {
 .form-control:user-invalid { border-color: var(--red); }
 .form-control:user-invalid:focus { box-shadow: inset 0 0 0 2px var(--red); }
 
-/* the whole question gets a red line on the left, like GOV.UK errors */
+/* the whole question gets a red line on the left */
 .field:has(.form-control:user-invalid) {
   padding-left: 15px;
   border-left: 5px solid var(--red);
@@ -911,7 +911,7 @@ input[type="checkbox"]:checked {
 
 /* 11. VOICE FORMS (for people who cannot read or write) =================== */
 
-/* a box with a blue border and a blue title bar, like a GOV.UK notification */
+/* a box with a blue border and a blue title bar */
 .voice-box {
   margin: 0 0 30px;
   padding: 0 20px 20px;
@@ -1052,7 +1052,7 @@ input[type="checkbox"]:checked {
 
 /* 15. SCREEN SIZES (responsive design) ==================================== */
 
-/* bigger screens: wider margins and bigger headings (GOV.UK sizes) */
+/* bigger screens: wider margins and bigger headings */
 @media (min-width: 641px) {
   :root { --gutter: 30px; }
   h1 { font-size: 3rem; }

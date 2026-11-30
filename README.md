@@ -42,7 +42,7 @@ The 25 Hindi clips in `media/say/` were made with the Hindi voice on macOS (Lekh
 
 ## Design
 
-We based the look on the [GOV.UK Design System](https://design-system.service.gov.uk/) because it's made for people who find reading hard and it's very plain. We didn't use any of their code, fonts or logo, just the general style: a blue header, a light blue menu, white pages, Arial at 19px, green buttons, big round radio buttons and a yellow outline when you move around with the keyboard. The jobs page uses their "filter a list" layout, with the filter on the left and the jobs on the right.
+We kept the look plain on purpose, because a lot of the people using it find reading hard: a blue header, a light blue menu, white pages, Arial at 19px, green buttons, big round radio buttons and a yellow outline when you move around with the keyboard. On the jobs page the filter sits on the left and the jobs on the right.
 
 ## Files
 
@@ -99,19 +99,6 @@ main:has(#city-delhi:checked) .ad:not([data-city="delhi"]) { display: none; }
 ```
 
 A CSS counter then counts how many jobs are still showing ("4 of 9 jobs shown").
-
-## Photo credits
-
-The four photos are from Wikimedia Commons and can be used as long as the photographer is credited:
-
-| Photo | Page | Photographer | Licence |
-|---|---|---|---|
-| [Women construction workers from Jhansi and Sagar](https://commons.wikimedia.org/wiki/File:Women_construction_workers_from_Jhansi_and_Sagar.jpg) | Home | Ramesh Lalwani | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| [Masons plastering the brick walk](https://commons.wikimedia.org/wiki/File:Masons_plastering_the_brick_walk.jpg) | Find work | రవిచంద్ర (Ravichandra) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [India - Kolkata construction worker - 4099](https://commons.wikimedia.org/wiki/File:India_-_Kolkata_construction_worker_-_4099.jpg) | Your rights | Jorge Royan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| [Worker Woman Orissa](https://commons.wikimedia.org/wiki/File:Worker_Woman_Orissa.jpg) | Get help | Carla Antonini | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-
-They were resized and compressed for the web. Everything else (text, code, voice clips, video, logo) was made for this project.
 
 ## A few notes
 
