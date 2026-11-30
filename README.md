@@ -4,6 +4,12 @@ Shram Stambh means "pillar of labour". It's a small website for daily-wage and c
 
 We built it as our HTML & CSS project, so there's no JavaScript at all, not even one `<script>` tag. The job filter, the FAQ, the audio and the form checks all work with plain HTML and CSS.
 
+## Team
+
+- Ridhima Sharma
+- Manish Pathak
+- Anand Raj
+
 ## Running it
 
 Open a terminal in this folder and run:
