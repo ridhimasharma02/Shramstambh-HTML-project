@@ -12,17 +12,9 @@ The website itself is built with only HTML and CSS: none of the pages has a `<sc
 
 ## Running it
 
-Open a terminal in this folder and run:
+The quickest way is to double-click `index.html`. Everything works except the video captions, because browsers block caption files on pages opened straight from the disk.
 
-```bash
-python3 server.py
-```
-
-Then go to http://localhost:8000. Ctrl+C stops it.
-
-You can also just double-click `index.html`. Everything works except the video captions, because browsers block caption files on pages opened straight from the disk.
-
-Why not `python3 -m http.server`? We tried that first, but it doesn't handle "Range" requests, so Safari wouldn't play any of the audio and the video couldn't be skipped forward. `server.py` is the same server with Range support added. It's only for running the site on your own computer, it isn't part of the website.
+To get the captions too, open the folder in VS Code, install the **Live Server** extension, then right-click `index.html` and choose **Open with Live Server**. The site opens at http://127.0.0.1:5500.
 
 ## The pages
 
@@ -59,10 +51,9 @@ images/         logo (SVG), 4 photos, video poster
 media/          welcome and money-tips audio, the safety video and its captions
 media/say/      the Hindi clips for the listen buttons
 js/fundamentals.js   JavaScript practice with the job data (not loaded by the pages)
-server.py       local server (see "Running it")
 ```
 
-49 files in total.
+48 files in total.
 
 ## Syllabus checklist
 
