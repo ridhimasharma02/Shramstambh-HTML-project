@@ -2,7 +2,7 @@
 
 Shram Stambh means "pillar of labour". It's a small website for daily-wage and contract workers in India (masons, helpers, painters, house workers, farm and factory workers) where they can look for work, check what a fair wage is, learn about their rights and find helpline numbers. Everything is in English and Hindi.
 
-We built it as our HTML & CSS project, so there's no JavaScript at all, not even one `<script>` tag. The job filter, the FAQ, the audio and the form checks all work with plain HTML and CSS.
+The website itself is built with only HTML and CSS: none of the pages has a `<script>` tag. The job filter, the FAQ, the audio and the form checks all work with plain HTML and CSS. For the JavaScript part of the syllabus there's a separate file, `js/fundamentals.js`, which works on the site's own job data (more on that below).
 
 ## Team
 
@@ -58,10 +58,11 @@ css/style.css   the only stylesheet
 images/         logo (SVG), 4 photos, video poster
 media/          welcome and money-tips audio, the safety video and its captions
 media/say/      the Hindi clips for the listen buttons
+js/fundamentals.js   JavaScript practice with the job data (not loaded by the pages)
 server.py       local server (see "Running it")
 ```
 
-48 files in total.
+49 files in total.
 
 ## Syllabus checklist
 
@@ -105,6 +106,29 @@ main:has(#city-delhi:checked) .ad:not([data-city="delhi"]) { display: none; }
 ```
 
 A CSS counter then counts how many jobs are still showing ("4 of 9 jobs shown").
+
+### JavaScript fundamentals
+
+`js/fundamentals.js` takes the nine jobs from the jobs page and works with them. Run it in a terminal from the project folder:
+
+```bash
+node js/fundamentals.js
+```
+
+It prints things like the average daily wage, the highest-paid job, which jobs are urgent, and the same "building work in Mumbai" result that the CSS filter shows on the page.
+
+- Variables and constants: `const SITE_NAME`, `const WORK_DAYS`, `let jobsShown`
+- Data types: strings, numbers, booleans, an array of job objects, checked with `typeof` and `Array.isArray`
+- Operators and expressions: the ternary in `toDaily` (monthly wage ÷ 26 days), comparisons, `&&`, `||`, `!`
+- Strings and string methods: `toUpperCase`, `trim`, `includes`, `padStart`, `join`, template literals
+- Numbers and booleans: `toFixed`, `parseInt`, `Number.isInteger`, `toLocaleString("en-IN")` for the ₹ amounts
+- Conditional statements: `if / else if / else` in `wageLevel`, `switch` in `typeInHindi`
+- Functions: normal functions, arrow functions and default parameters (`filterJobs`)
+- Scope: `count` lives only inside `filterJobs`, while `jobsShown` is global and gets updated from inside it
+- Arrays and array operations: `filter`, `map`, `reduce`, `sort`, `forEach`, the spread copy `[...jobs]`
+- Objects and object manipulation: adding a property, `push` into a nested array, destructuring, the spread copy `{ ...worker }`, `delete`, `Object.keys`
+
+The pages don't load this file, so the website behaves exactly the same with or without it.
 
 ## A few notes
 
