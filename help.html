@@ -91,7 +91,7 @@
         <h2 id="helpline-title">Free helpline numbers</h2>
         <p>These government numbers are free to call from any phone.</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-labelledby="helpline-title" tabindex="0">
           <table class="helpline-table">
             <caption>Free helpline numbers. On a mobile phone, tap a number to call.</caption>
             <thead>
@@ -153,7 +153,8 @@
               <ol class="voice-steps">
                 <li>
                   <label for="problem-voice-mobile">Your mobile number <span lang="hi">आपका मोबाइल नंबर</span></label>
-                  <input class="form-control" type="tel" id="problem-voice-mobile" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="98765 43210" required pattern="[6-9][0-9]{9}" maxlength="10">
+                  <input class="form-control" type="tel" id="problem-voice-mobile" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="9876543210" required pattern="[6-9][0-9]{9}" maxlength="10" aria-describedby="problem-voice-mobile-error">
+                  <p class="error-msg" id="problem-voice-mobile-error">Enter a 10-digit number starting with 6, 7, 8 or 9.</p>
                 </li>
                 <li>
                   <span class="step-text" id="problem-voice-voice-title">Say what happened, where, and your contractor's name <span lang="hi">क्या हुआ, कहाँ, और ठेकेदार का नाम बोलिए</span></span>

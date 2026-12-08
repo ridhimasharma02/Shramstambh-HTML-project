@@ -133,7 +133,8 @@
             <ol class="voice-steps">
               <li>
                 <label for="voice-mobile">Your mobile number <span lang="hi">आपका मोबाइल नंबर</span></label>
-                <input class="form-control" type="tel" id="voice-mobile" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="98765 43210" required pattern="[6-9][0-9]{9}" maxlength="10">
+                <input class="form-control" type="tel" id="voice-mobile" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="9876543210" required pattern="[6-9][0-9]{9}" maxlength="10" aria-describedby="voice-mobile-error">
+                <p class="error-msg" id="voice-mobile-error">Enter a 10-digit number starting with 6, 7, 8 or 9.</p>
               </li>
               <li>
                 <span class="step-text" id="voice-voice-title">Speak your name, your work and your village <span lang="hi">अपना नाम, काम और गाँव बोलिए</span></span>
