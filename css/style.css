@@ -53,6 +53,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   padding-bottom: 56px;                   /* room for the audio bar */
@@ -115,14 +117,24 @@ address { font-style: normal; }
 .hint { color: var(--secondary); }
 
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { position: static; display: block; padding: 10px 15px; }
+.skip-link:focus {
+  position: static;
+  display: block;
+  padding: 10px 15px;
+  background-color: var(--focus);
+  color: var(--text);
+  font-weight: 700;
+}
 
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -585,8 +597,8 @@ figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
   background-color: var(--brand-tint);
 }
 
-.register-box h2,
-.register-box p { margin: 0 0 5px; }
+.register-box h2 { margin: 0 0 5px; }
+.register-box p { margin: 0; }
 
 .law { margin: 0 0 30px; padding: 15px 20px; border-left: 10px solid var(--border); }
 .law blockquote { margin: 0 0 5px; font-size: 1.3125rem; }
@@ -861,8 +873,7 @@ input[type="file"]::file-selector-button {
 
 /* big round radio buttons and square tick boxes, easy to tap.
    appearance: none removes the browser's own small circle. */
-.options,
-.choice-grid { display: flex; flex-wrap: wrap; gap: 15px 30px; }
+.options { display: flex; flex-wrap: wrap; gap: 15px 30px; }
 .choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px 20px; }
 
 .option,
@@ -1094,6 +1105,7 @@ input[type="checkbox"]:checked {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
@@ -1123,10 +1135,7 @@ input[type="checkbox"]:checked {
   .masthead { display: block; }
 
   .page-photo,
-  .masthead .intro-art { margin-bottom: 20px; }
-
-  .page-photo,
-  .masthead .intro-art { max-width: 480px; }
+  .masthead .intro-art { max-width: 480px; margin-bottom: 20px; }
 }
 
 /* phones */
