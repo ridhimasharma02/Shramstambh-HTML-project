@@ -91,9 +91,9 @@
         <h2 id="helpline-title">Free helpline numbers</h2>
         <p>These government numbers are free to call from any phone.</p>
 
-        <div class="table-wrap" role="region" aria-labelledby="helpline-title" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="helpline-caption" tabindex="0">
           <table class="helpline-table">
-            <caption>Free helpline numbers. On a mobile phone, tap a number to call.</caption>
+            <caption id="helpline-caption">Free helpline numbers. On a mobile phone, tap a number to call.</caption>
             <thead>
               <tr>
                 <th scope="col">Number</th>
@@ -180,7 +180,7 @@
             <div class="form-grid">
               <div class="field full">
                 <label for="c-name">Your name <span class="req" aria-hidden="true">*</span></label>
-                <input class="form-control" type="text" id="c-name" name="name" autocomplete="name" required minlength="3" aria-describedby="c-name-error">
+                <input class="form-control" type="text" id="c-name" name="name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="c-name-error">
                 <p class="error-msg" id="c-name-error">Please write your name.</p>
               </div>
 
