@@ -12,9 +12,10 @@
     5. Home page banner      11. Voice forms
     6. Buttons + listen bar  12. Help and thank-you pages
    ========================================================================== */
+   
 
 
-/* 1. VARIABLES (CSS custom properties) ==================================== */
+/* 1. VARIABLES (CSS custom properties) ====================================  */
 :root {
   --text: #0B0C0C;            /* almost black */
   --secondary: #505A5F;       /* grey text: hints and captions */
@@ -203,6 +204,7 @@ address { font-style: normal; }
 .brand-hi { font-size: 1.25rem; }
 .brand:hover { color: var(--white); }
 .brand:hover .brand-name { text-decoration: underline; text-decoration-thickness: 3px; }
+.brand:focus-visible .brand-mark { border-color: var(--text); }
 
 .header-call { margin: 0; font-size: 1rem; font-weight: 700; }
 .header-call a { color: var(--white); }
@@ -857,7 +859,10 @@ input[type="file"]::file-selector-button {
   box-shadow: 0 2px 0 var(--grey-shadow);
   font: inherit;
   cursor: pointer;
+  transition: background-color 0.1s;
 }
+
+input[type="file"]::file-selector-button:hover { background-color: #DBDAD9; }
 
 .input-group { display: flex; }
 
@@ -1173,8 +1178,13 @@ input[type="checkbox"]:checked {
   .say,
   .filters { display: none; }
 
-  body { padding: 0; }
+  body { padding: 0; background-color: var(--white); }
   .site-header,
   .masthead { background: none; color: var(--text); }
+  .site-header a { color: var(--text); }
+  .brand-mark { border-color: var(--text); }
+  .page-head,
+  .section,
+  .thanks { box-shadow: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
 }
