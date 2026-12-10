@@ -78,17 +78,23 @@ We kept a list of where each topic from the syllabus shows up, so it's easy to p
 
 ### Unit III: CSS
 
+We kept the CSS simple on purpose, so every rule can be explained in a sentence. `css/style.css` is split into 16 numbered sections with a comment above each part.
+
 - External, internal and inline CSS (internal and inline are on `thank-you.html`)
-- Selectors and specificity: class, id, attribute, descendant, child `>`, adjacent `+` and general sibling `~`. `.btn:focus-visible` is written last so it wins over `.btn-primary`.
-- Box model, units (`px`, `rem`, `em`, `%`, `fr`, `calc()`, `min()`, `max()`, `minmax()`) and typography
-- Positioning: the fixed audio bar, buttons that move down a little when pressed (`relative`), and the ticks and FAQ triangles (`absolute`)
-- Flexbox (header, buttons, job rows, `order` to put form hints above the box), grid (home banner, "What do you need?", filter and jobs, forms, footer) and a multi-column rights list
-- Pseudo-classes: `:hover`, `:active`, `:focus`, `:focus-visible`, `:checked`, `:has()`, `:not()`, `:is()`, `:first-child`, `:target`, `:valid`, `:user-invalid`
+- Selectors: element, class, id, universal `*`, grouping, descendant, child `>`, adjacent `+` (breadcrumb arrows, the green mic button) and general sibling `~` (error messages)
+- Specificity: `.page-head .page-photo` wins over `.page-head:has(.page-photo) > *`, so the photo stays in the first column
+- Colours as hex codes and `rgba()`, all kept as CSS variables in `:root`
+- Units: `px`, `%` and `fr`; typography with `font-family`, `font-size`, `font-weight` and `line-height`
+- Box model: `box-sizing: border-box`, padding, borders, margins, `border-radius` and `box-shadow` on the white boxes
+- Positioning: the audio bar is `fixed`, the ✓ / ✗ marks are `absolute`, the skip link waits off screen
+- Flexbox (header, menu, buttons, job boxes, and `order` to show the "jobs shown" line above the list), Grid (home banner, tiles, steps, filter, jobs, forms, footer) and a multi-column rights list
+- Pseudo-classes: `:hover`, `:focus`, `:checked`, `:has()`, `:not()`, `:first-child`, `:target`, `:valid`, `:user-invalid`
 - Pseudo-elements: `::before`, `::after`, `::marker`, `::placeholder`, `::file-selector-button`
-- Attribute selectors: the job filter uses `[data-type]` and `[data-city]`; also `[lang="hi"]`, `a[target="_blank"]` and `img[src*="masons"]`
-- Form styling: the radio buttons and tick boxes are redrawn with `appearance: none`; colours and sizes are CSS variables in `:root`
-- Responsive design: breakpoints at 640px and 768px, plus print styles
-- Animation (`@keyframes` for the tick) and colour transitions on hover
+- Attribute selectors: `[data-type]` and `[data-city]` for the job filter, plus `[lang="hi"]`, `[aria-current="page"]`, `a[target="_blank"]` and `img[src*="masons"]`
+- Form styling: thick-bordered boxes with a yellow focus outline, big blue radio buttons and tick boxes (`width`, `height` and `accent-color`), the ₹ box, the "Choose file" button and red error messages
+- A CSS counter numbers the home page steps and counts the jobs that are shown
+- Responsive design: media queries at 768px and 640px, plus print styles
+- Animation (`@keyframes` draws the tick) and colour transitions on buttons
 
 The job filter was the fun part. Every option is a radio button, and rules like this one hide the jobs that don't match:
 

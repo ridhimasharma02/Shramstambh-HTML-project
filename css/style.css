@@ -1,132 +1,106 @@
 /* ==========================================================================
-   SHRAM STAMBH (श्रम स्तंभ) — stylesheet for every page
-   A simple, plain look that is easy to read:
-   a blue header, a white menu bar, a grey page with every section in its own
-   white box, black Arial text, big headings, green buttons, big round radio
-   buttons and a yellow focus colour. Written by hand with HTML + CSS only (no JavaScript).
+   SHRAM STAMBH (श्रम स्तंभ) — one stylesheet for every page
+   A simple look that is easy to read: blue header, white menu, grey page
+   with every section in a white box, big text and green buttons.
+   Only HTML and CSS are used in the website (no JavaScript).
 
-    1. Variables              7. Lists, notes and boxes   13. Footer
-    2. Base text              8. Jobs page                14. Animations
-    3. Header and menu        9. Tables and questions     15. Screen sizes
-    4. Page sections         10. Forms                    16. Printing
-    5. Home page banner      11. Voice forms
-    6. Buttons + listen bar  12. Help and thank-you pages
+    1. Colours and fonts       7. Lists and boxes        13. Footer
+    2. Basic text              8. Jobs page              14. Animation
+    3. Header and menu         9. Tables and questions   15. Tablets and phones
+    4. Page boxes             10. Forms                  16. Printing
+    5. Home page banner       11. Voice forms
+    6. Buttons and audio bar  12. Help and thank-you pages
    ========================================================================== */
-   
 
 
-/* 1. VARIABLES (CSS custom properties) ====================================  */
+/* 1. COLOURS AND FONTS (CSS variables) ===================================== */
+/* :root is the whole page. Each --name is a variable, used later as var(--name) */
 :root {
-  --text: #0B0C0C;            /* almost black */
-  --secondary: #505A5F;       /* grey text: hints and captions */
-  --link: #1A65A6;
-  --link-hover: #0F385C;
-  --brand: #1D70B8;           /* blue: header, menu line, footer line */
-  --brand-dark: #144E81;
-  --brand-tint: #F4F8FB;      /* very light blue: menu and footer */
-  --brand-line: #8EB8DC;
-  --listen: #D2E2F1;          /* light blue: every "सुनिए" (listen) button */
-  --listen-text: #0C2D4A;
-  --focus: #FFDD00;           /* yellow: shows where the keyboard is */
-  --green: #00703C;
+  --text: #0B0C0C;         /* almost black */
+  --secondary: #505A5F;    /* grey text for hints and notes */
+  --link: #1A65A6;         /* blue links */
+  --brand: #1D70B8;        /* main blue: header, lines, numbers */
+  --brand-dark: #144E81;   /* darker blue for hover */
+  --listen: #D2E2F1;       /* light blue: every "सुनिए" (listen) button */
+  --focus: #FFDD00;        /* yellow: shows where the keyboard is */
+  --green: #00703C;        /* main buttons */
   --green-dark: #005A30;
-  --green-shadow: #002D18;
-  --red: #C42E17;
-  --grey-bg: #F3F2F1;
-  --grey-shadow: #929191;
-  --border: #CECECE;
+  --red: #C42E17;          /* errors and "urgent" */
+  --grey-bg: #F3F2F1;      /* light grey boxes */
+  --border: #CECECE;       /* grey lines */
   --white: #FFFFFF;
-  --page-bg: #E6E8EB;         /* grey page background */
-  --footer-bg: #2B3036;       /* dark grey footer */
-
-  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  --font-hi: "Mukta", "Noto Sans Devanagari", Arial, sans-serif;
-
-  --page: 960px;              /* width of the content */
-  --gutter: 15px;             /* space at the sides (30px on bigger screens) */
+  --page-bg: #E6E8EB;      /* grey page background */
+  --footer-bg: #2B3036;    /* dark grey footer */
+  --font: Arial, Helvetica, sans-serif;
+  --font-hi: "Mukta", Arial, sans-serif;
+  --page: 960px;           /* widest the content can be */
 }
 
 
-/* 2. BASE TEXT ============================================================ */
+/* 2. BASIC TEXT ============================================================ */
 
-/* Box model: width and height include padding and border */
-*,
-*::before,
-*::after { box-sizing: border-box; }
+/* Box model: the width of a box includes its padding and border */
+* { box-sizing: border-box; }
 
+/* links to a part of the page (like #wages) scroll there smoothly */
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  padding-bottom: 56px;                   /* room for the audio bar */
+  padding-bottom: 60px;              /* space so the audio bar does not cover the footer */
   background-color: var(--page-bg);
   color: var(--text);
-  font: 400 1.1875rem/1.32 var(--font);   /* 19px text, easy to read */
+  font-family: var(--font);
+  font-size: 19px;                   /* big text, easy to read */
+  line-height: 1.4;
 }
 
 /* Attribute selector: Hindi text uses the Mukta font */
 [lang="hi"] { font-family: var(--font-hi); }
 
-img,
-video { display: block; max-width: 100%; height: auto; }
+/* photos and videos are never wider than the screen */
+img, video { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3 { margin: 0 0 20px; font-weight: 700; line-height: 1.1; }
-h1 { font-size: 2rem; }        /* 32px on phones, 48px on computers */
-h2 { font-size: 1.6875rem; }   /* 27px on phones, 36px on computers */
-h3 { font-size: 1.3125rem; }   /* 21px on phones, 24px on computers */
+h1, h2, h3 { margin: 0 0 20px; line-height: 1.2; }
+h1 { font-size: 48px; }
+h2 { font-size: 32px; }
+h3 { font-size: 24px; }
 
-/* the Hindi line under a heading */
+/* the Hindi line under a heading: smaller, grey, on its own line */
 h1 [lang="hi"],
 h2 [lang="hi"] {
   display: block;
   margin-top: 6px;
-  font-size: 0.6em;
-  font-weight: 400;
+  font-size: 60%;
+  font-weight: normal;
   color: var(--secondary);
 }
 
 p, ul, ol, dl { margin: 0 0 20px; }
-ul, ol { padding-left: 20px; }
-li { margin-bottom: 5px; }
 
-a {
-  color: var(--link);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-}
+a { color: var(--link); }
+a:hover { color: var(--brand-dark); }
 
-a:hover { color: var(--link-hover); text-decoration-thickness: 3px; }
+/* :focus — a yellow outline shows keyboard users where they are */
+a:focus,
+button:focus { outline: 3px solid var(--focus); }
 
-/* Attribute selector: links to other websites get a small arrow */
+/* Attribute selector + ::after — links to other websites get an arrow */
 a[target="_blank"]::after { content: " ↗"; }
 
-/* a yellow focus style, for people who use a keyboard */
-a:focus-visible {
-  outline: 3px solid transparent;
-  background-color: var(--focus);
-  box-shadow: 0 -2px var(--focus), 0 4px var(--text);
-  color: var(--text);
-  text-decoration: none;
-}
-
-mark { padding: 0 3px; background-color: var(--focus); color: var(--text); }
-abbr[title] { text-decoration: underline dotted; cursor: help; }
+mark { background-color: var(--focus); }
+abbr { text-decoration: underline dotted; }
 address { font-style: normal; }
 
-.lead { max-width: 640px; font-size: 1.3125rem; }
+.lead { max-width: 640px; font-size: 22px; }
 .muted,
 .hint { color: var(--secondary); }
 
+/* Positioning: the skip link waits off screen until a keyboard user presses Tab */
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus {
-  position: static;
-  display: block;
-  padding: 10px 15px;
-  background-color: var(--focus);
-  color: var(--text);
-  font-weight: 700;
-}
+.skip-link:focus { position: static; display: block; padding: 10px 15px; background-color: var(--focus); color: var(--text); font-weight: bold; }
 
+/* text that only screen readers read: a 1px box with nothing visible */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -139,12 +113,11 @@ address { font-style: normal; }
   white-space: nowrap;
 }
 
-/* small line pictures take the colour of the text (currentColor) */
+/* small line icons (SVG) take the colour of the text around them */
 .icon {
-  width: 1.2em;
-  height: 1.2em;
-  flex: none;
-  vertical-align: -0.2em;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -153,522 +126,347 @@ address { font-style: normal; }
 }
 
 
-/* 3. HEADER AND MENU ====================================================== */
+/* 3. HEADER AND MENU ======================================================= */
 
-/* the same width as the page content, centred */
-.width-container {
-  max-width: calc(var(--page) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
+/* a centred column, as wide as the page boxes */
+.width-container { width: 92%; max-width: var(--page); margin: 0 auto; }
 
 .site-header { background-color: var(--brand); color: var(--white); }
 
-/* Flexbox: name on the left, emergency number on the right */
+/* Flexbox: the name on the left, the emergency number on the right */
 .header-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px 30px;
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
   gap: 10px;
-  color: var(--white);
-  text-decoration: none;
+  padding: 12px 0;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--white);
-}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; }
+.brand-mark { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border: 2px solid var(--white); }
+.brand-mark svg { width: 24px; height: 24px; fill: none; stroke: var(--white); stroke-width: 2; }
+.brand-name { font-size: 24px; font-weight: bold; }
+.brand-hi { font-size: 20px; }
+.brand:focus .brand-mark { border-color: var(--text); }   /* logo border turns dark when focused */
 
-.brand-mark svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.brand-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
-.brand-hi { font-size: 1.25rem; }
-.brand:hover { color: var(--white); }
-.brand:hover .brand-name { text-decoration: underline; text-decoration-thickness: 3px; }
-.brand:focus-visible .brand-mark { border-color: var(--text); }
-
-.header-call { margin: 0; font-size: 1rem; font-weight: 700; }
+.header-call { margin: 0; font-size: 16px; font-weight: bold; }
 .header-call a { color: var(--white); }
 
-/* the light-blue menu bar */
-.service-nav {
-  border-bottom: 1px solid var(--border);
-  background-color: var(--white);
-}
+/* the white menu bar; Flexbox puts the links in a row */
+.service-nav { background-color: var(--white); border-bottom: 1px solid var(--border); }
+.service-nav ul { display: flex; flex-wrap: wrap; gap: 0 30px; margin: 0; padding: 0; list-style: none; }
+.service-nav a { display: block; padding: 14px 0 9px; border-bottom: 5px solid transparent; text-decoration: none; }
+.service-nav a:hover { text-decoration: underline; }
+.service-nav [lang="hi"] { font-size: 90%; color: var(--secondary); }
 
-.service-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 30px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* Attribute selector: the page you are on is bold with a blue line under it */
+.service-nav a[aria-current="page"] { border-bottom-color: var(--brand); font-weight: bold; }
 
-.service-nav li { margin: 0; }
+/* the "Free" line under the menu */
+.phase-banner { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 16px; }
+.tag { display: inline-block; margin-right: 8px; padding: 2px 8px; background-color: var(--listen); font-weight: bold; }
 
-.service-nav a {
-  display: block;
-  padding: 14px 0 9px;
-  border-bottom: 5px solid transparent;
-  text-decoration: none;
-}
-
-.service-nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.service-nav a [lang="hi"] { margin-left: 3px; font-size: 0.9em; color: var(--secondary); }
-
-/* Attribute selector: the page you are on is bold, with a blue line under it */
-.service-nav a[aria-current="page"] {
-  border-bottom-color: var(--brand);
-  font-weight: 700;
-}
-
-/* phase banner: one line with a blue tag */
-.phase-banner {
-  margin: 0;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 1rem;
-}
-
-.tag {
-  display: inline-block;
-  margin-right: 8px;
-  padding: 2px 8px 3px;
-  background-color: #BBD4EA;
-  color: var(--listen-text);
-  font-weight: 700;
-}
-
-.tag [lang="hi"] { font-weight: 400; }
-
-/* Breadcrumbs: Home › Find work (the arrow is a rotated border) */
-.breadcrumbs { padding-top: 12px; font-size: 1rem; }
-.breadcrumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-.breadcrumbs li { margin: 0; }
+/* breadcrumbs: Home › Find work */
+.breadcrumbs { padding-top: 12px; font-size: 16px; }
+.breadcrumbs ol { display: flex; margin: 0; padding: 0; list-style: none; }
 .breadcrumbs a { color: var(--text); }
 
-.breadcrumbs li + li::before {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin: 0 10px 0 8px;
-  border: solid var(--secondary);
-  border-width: 1px 1px 0 0;
-  transform: rotate(45deg);
-  vertical-align: 1px;
-}
+/* Adjacent sibling (+) and ::before — put "›" in front of every item except the first */
+.breadcrumbs li + li::before { content: "›"; margin: 0 8px; color: var(--secondary); }
 
 
-/* 4. PAGE SECTIONS ======================================================== */
+/* 4. PAGE BOXES ============================================================ */
 
 .main { padding-top: 20px; }
 
-/* every section is a white box on the grey page.
-   min() keeps it 960px wide, or narrower on small screens */
+/* every section is a white box in the middle of the grey page */
 .page-head,
 .section,
 .thanks {
-  width: min(var(--page), 100% - 2 * var(--gutter));
+  width: 92%;
+  max-width: var(--page);
   margin: 0 auto 20px;
   padding: 25px 30px 10px;
   border-radius: 8px;
   background-color: var(--white);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.container.narrow { max-width: 640px; }   /* two thirds of the page */
+.narrow { max-width: 640px; }   /* shorter lines are easier to read */
 
-/* Grid: when a page heading has a photo, the photo goes on the left */
-.page-head:has(.page-photo) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  grid-template-rows: auto auto auto 1fr;
-  column-gap: 30px;
-}
-
+/* :has() — when a heading box has a photo, it becomes a Grid:
+   photo in the first column, text in the second (twice as wide) */
+.page-head:has(.page-photo) { display: grid; grid-template-columns: 1fr 2fr; column-gap: 30px; }
 .page-head:has(.page-photo) > * { grid-column: 2; }
-.page-head .page-photo { grid-column: 1; grid-row: 1 / -1; }
-.page-photo img { border-radius: 6px; }
+.page-head .page-photo { grid-column: 1; grid-row: 1 / span 3; }   /* photo covers 3 rows */
 
-/* a heading with a "listen" button next to it */
+/* a heading with a listen button next to it (Flexbox) */
 .section-top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px 20px;
+  gap: 10px;
   margin-bottom: 20px;
 }
 
 .section-top h2,
 .section-top p { margin: 0; }
 
-/* Grid: two columns */
-.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; }
+/* Grid: two equal columns */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 
 figure { margin: 0 0 20px; }
-figcaption { margin-top: 5px; font-size: 0.875rem; color: var(--secondary); }
+figcaption { font-size: 14px; color: var(--secondary); }
 
+/* every photo is cut to the same 3:2 shape without stretching */
 .page-photo img,
-.intro-art img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;                 /* every photo is cropped to the same shape */
-}
+.intro-art img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
 
 /* Attribute selector (*= means "contains"): show the masons, not the sky */
-.page-photo img[src*="masons"] { object-position: 50% 58%; }
+img[src*="masons"] { object-position: center 60%; }
 
 
-/* 5. HOME PAGE BANNER (the blue "masthead") =============================== */
+/* 5. HOME PAGE BANNER ====================================================== */
+
+/* Grid: the photo on the left, the text on the right */
 .masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(5, auto) 1fr;
+  grid-template-columns: 1fr 1fr;
   column-gap: 30px;
   padding-top: 35px;
-  padding-bottom: 25px;
   background-color: var(--brand);
   color: var(--white);
 }
 
-.masthead > * { grid-column: 2; }
-.masthead .intro-art { grid-column: 1; grid-row: 1 / -1; margin: 0; }
-.masthead .intro-art img { border-radius: 6px; }
-.masthead .greeting { margin-bottom: 10px; font-size: 1.5rem; }
+.masthead > * { grid-column: 2; }                                  /* > = direct children */
+.masthead .intro-art { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
+.masthead .greeting { margin-bottom: 10px; font-size: 24px; }
 
-/* the start button: white with a blue arrow, drawn with clip-path */
-.masthead .btn-primary {
-  background-color: var(--white);
-  box-shadow: 0 2px 0 var(--brand-dark);
-  color: var(--brand);
-  font-size: 1.5rem;
-  font-weight: 700;
-}
+/* the white "Register free" button, with an arrow added by ::after */
+.masthead .btn-primary { background-color: var(--white); color: var(--brand); font-size: 24px; font-weight: bold; }
+.masthead .btn-primary:hover { background-color: var(--listen); color: var(--brand); }
+.masthead .btn-primary::after { content: " ›"; }
 
-.masthead .btn-primary:hover { background-color: #E8F1F8; color: var(--brand); }
-
-.masthead .btn-primary::after {
-  content: "";
-  width: 0.75em;
-  height: 0.85em;
-  background-color: currentColor;
-  clip-path: polygon(0 0, 40% 0, 100% 50%, 40% 100%, 0 100%, 60% 50%);
-}
-
-/* the second button looks like a white link */
-.masthead .btn:not(.btn-primary) {
-  background: none;
-  box-shadow: none;
-  color: var(--white);
-  text-decoration: underline;
-}
-
-.masthead .btn:not(.btn-primary):hover { text-decoration-thickness: 3px; }
+/* :not() — every other button in the banner looks like a white link */
+.masthead .btn:not(.btn-primary) { background: none; color: var(--white); text-decoration: underline; }
+.masthead .say { background-color: var(--white); }
 
 
-/* 6. BUTTONS, LISTEN BUTTONS AND THE AUDIO BAR ============================ */
+/* 6. BUTTONS AND THE AUDIO BAR ============================================= */
 
-/* a grey button with a darker line under it (the "shadow") */
+/* a grey button */
 .btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 8px 12px 7px;
-  border: 2px solid transparent;
-  border-radius: 0;
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
   background-color: var(--grey-bg);
-  box-shadow: 0 2px 0 var(--grey-shadow);
   color: var(--text);
-  font: inherit;
-  line-height: 1.2;
+  font-family: inherit;
+  font-size: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.1s;
+  transition: background-color 0.2s;   /* Transition: the colour changes smoothly */
 }
 
-.btn:hover { background-color: #DBDAD9; color: var(--text); }
-.btn:active { top: 2px; box-shadow: none; }      /* the button "goes down" */
+.btn:hover { background-color: var(--border); }
 
-/* the main action on a page is green */
-.btn-primary { background-color: var(--green); box-shadow: 0 2px 0 var(--green-shadow); color: var(--white); }
+/* the main button on a page is green */
+.btn-primary { background-color: var(--green); color: var(--white); }
 .btn-primary:hover { background-color: var(--green-dark); color: var(--white); }
 
-/* written last, so it wins over the colours above */
-.btn:focus-visible {
-  outline: 3px solid transparent;
-  border-color: var(--focus);
-  background-color: var(--focus);
-  box-shadow: inset 0 0 0 1px var(--focus), 0 2px 0 var(--text);
-  color: var(--text);
-}
+/* Flexbox: buttons side by side */
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-bottom: 30px; }
 
-.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 15px 20px; margin: 0 0 30px; }
-
-/* A listen button is a link to a sound file with target="speaker", so the
-   sound plays in the audio bar at the bottom. No JavaScript. */
+/* the light-blue "सुनिए" (listen) buttons: icon and text side by side */
 .say {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px 4px;
+  padding: 5px 10px;
   background-color: var(--listen);
-  box-shadow: 0 2px 0 var(--brand-line);
-  color: var(--listen-text);
-  font-size: 1rem;
-  font-weight: 700;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: bold;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.1s;
+  white-space: nowrap;                  /* keep the button on one line */
+  transition: background-color 0.2s;
 }
 
-.say:hover { background-color: #BBD4EA; color: var(--listen-text); }
-.say-big { padding: 9px 14px 8px; font-size: 1.1875rem; }
+.say:hover { background-color: #BBD4EA; }
+.say-big { padding: 9px 14px; font-size: 19px; }
 .listen { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; }
-.masthead .say { background-color: var(--white); box-shadow: 0 2px 0 var(--brand-dark); }
 
-/* Positioning: "fixed" keeps the audio bar at the bottom of the screen.
-   It is black because the browser's own audio player is black. */
+/* Positioning: "fixed" keeps the audio bar at the bottom of the screen,
+   even while the page scrolls. z-index keeps it on top of everything. */
 .speaker-bar {
   position: fixed;
+  left: 0;
   right: 0;
   bottom: 0;
-  left: 0;
   z-index: 10;
   border-top: 3px solid var(--brand);
-  background-color: #000000;
+  background-color: black;              /* the browser's audio player is black */
 }
 
 .speaker-bar iframe { display: block; width: 100%; height: 50px; border: 0; }
 
-/* the two <audio> players on the Learn page */
+/* the two audio players on the Learn page */
 .audio-clip { margin-bottom: 20px; }
-.audio-clip p { margin-bottom: 5px; font-weight: 700; }
-.audio-clip audio { display: block; width: 100%; max-width: 380px; }
+.audio-clip p { margin-bottom: 5px; font-weight: bold; }
+.audio-clip audio { width: 100%; max-width: 380px; }
 
 
-/* 7. LISTS, NOTES AND BOXES =============================================== */
+/* 7. LISTS AND BOXES ======================================================= */
 
-/* "What do you need?": a grid of big links */
-.need-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 15px;
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
-}
+/* "What do you need?": a Grid of 6 tiles, 3 in a row */
+.need-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 0 0 20px; padding: 0; list-style: none; }
+.need-list li { padding: 15px 18px; border-radius: 6px; background-color: var(--grey-bg); }
+.need-link { display: block; margin-bottom: 10px; color: var(--text); text-decoration: none; }
+.need-hi { display: block; margin-bottom: 5px; color: var(--link); font-size: 24px; font-weight: bold; text-decoration: underline; }
+.need-en { display: block; }
+.need-link:hover .need-hi { color: var(--brand-dark); }
 
-.need-list li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
-  padding: 15px 18px 18px;
-  border-radius: 6px;
-  background-color: var(--grey-bg);
-}
+/* Home page "How it works": the 3 steps in a row.
+   Attribute selector finds that section; a CSS counter numbers the steps. */
+[aria-labelledby="how-title"] .two-col { grid-template-columns: 1fr; }
 
-/* Home page "How it works": the 3 steps sit in a row, with big numbers made by a CSS counter */
-[aria-labelledby="how-title"] .two-col { grid-template-columns: minmax(0, 1fr); }
 [aria-labelledby="how-title"] .simple-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-bottom: 30px;
   padding: 0;
   list-style: none;
-  counter-reset: step;
+  counter-reset: step;                  /* start counting at 0 */
 }
-[aria-labelledby="how-title"] .simple-steps li { counter-increment: step; margin: 0; padding: 0; }
+
+[aria-labelledby="how-title"] .simple-steps li { counter-increment: step; }   /* +1 for each step */
+
+/* ::before draws the number in a blue circle */
 [aria-labelledby="how-title"] .simple-steps li::before {
   content: counter(step);
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 44px;
   height: 44px;
   margin-bottom: 10px;
-  border-radius: 50%;
+  border-radius: 50%;                   /* 50% makes a square into a circle */
   background-color: var(--brand);
   color: var(--white);
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-[aria-labelledby="how-title"] .checklist { columns: 2 18rem; column-gap: 30px; }
-[aria-labelledby="how-title"] .checklist li { break-inside: avoid; }
-
-.need-link { color: var(--text); text-decoration: none; }
-
-.need-hi {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--link);
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.15em;
+  font-size: 20px;
+  font-weight: bold;
 }
 
-.need-en { display: block; }
-.need-link:hover { color: var(--text); }
-.need-link:hover .need-hi { color: var(--link-hover); text-decoration-thickness: 3px; }
-.need-link:focus-visible .need-hi { color: var(--text); text-decoration: none; }
+[aria-labelledby="how-title"] .checklist { columns: 2; column-gap: 30px; }
 
 /* numbered lists: ::marker makes the numbers bold */
 .simple-steps li,
-.rights-list li { margin-bottom: 10px; padding-left: 5px; }
+.rights-list li { margin-bottom: 10px; }
 
 .simple-steps li::marker,
-.rights-list li::marker { font-weight: 700; }
+.rights-list li::marker { font-weight: bold; }
 
 /* Multi-column: the 8 rights flow into two columns */
-.rights-list { columns: 2 17rem; column-gap: 30px; }
+.rights-list { columns: 2; column-gap: 30px; }
 .rights-list li { break-inside: avoid; }
 
-/* ::before puts a tick or a cross in front of the list items */
+/* ::before puts a green tick or a red cross in front of each item */
 .checklist,
 .crosslist { padding: 0; list-style: none; }
 
 .checklist li,
 .crosslist li { position: relative; margin-bottom: 10px; padding-left: 30px; }
 
-.checklist li::before,
-.crosslist li::before { position: absolute; left: 0; font-weight: 700; }
+.checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: bold; }
+.crosslist li::before { content: "✗"; position: absolute; left: 0; color: var(--red); font-weight: bold; }
 
-.checklist li::before { content: "✓"; color: var(--green); }
-.crosslist li::before { content: "✗"; color: var(--red); }
+.nested-list ul { list-style: circle; }
 
-.nested-list ul { margin-top: 5px; list-style: circle; }
-
-/* "inset text": a thick line on the left */
-.notice {
-  margin: 0 0 20px;
-  padding: 15px;
-  border-left: 10px solid var(--border);
-}
-
+/* notes with a thick coloured line on the left */
+.notice { margin-bottom: 20px; padding: 15px; border-left: 10px solid var(--border); }
 .notice p { margin: 0; }
-.notice p + p { margin-top: 10px; }
+.notice p + p { margin-top: 10px; }   /* a gap between two paragraphs */
 .notice.ok { border-left-color: var(--green); }
 .notice.warn { border-left-color: var(--red); }
 .notice.tip { border-left-color: var(--brand); }
 
-.box { margin: 0 0 20px; padding: 20px; background-color: var(--grey-bg); }
+/* grey boxes; "good" has a green top line, "warn" a red one */
+.box { margin-bottom: 20px; padding: 20px; background-color: var(--grey-bg); }
 .box h3 { margin-top: 0; }
-.box > :last-child { margin-bottom: 0; }
 .box.good { border-top: 5px solid var(--green); }
 .box.warn { border-top: 5px solid var(--red); }
 .box.good h3 { color: var(--green); }
 .box.warn h3 { color: var(--red); }
 
-/* the Register call-out on the home page */
+/* "Register in 2 minutes" box on the home page (Flexbox: text left, button right) */
 .register-box {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 15px 30px;
+  gap: 15px;
   margin-bottom: 20px;
   padding: 20px 25px;
   border-left: 10px solid var(--brand);
-  background-color: var(--brand-tint);
+  background-color: #F4F8FB;
 }
 
 .register-box h2 { margin: 0 0 5px; }
 .register-box p { margin: 0; }
 
+/* the quote from the Constitution */
 .law { margin: 0 0 30px; padding: 15px 20px; border-left: 10px solid var(--border); }
-.law blockquote { margin: 0 0 5px; font-size: 1.3125rem; }
+.law blockquote { margin: 0 0 5px; font-size: 22px; }
 .law p { margin: 0; }
 
-.video-frame video { width: 100%; aspect-ratio: 16 / 9; background-color: #000000; }
+.video-frame video { width: 100%; aspect-ratio: 16 / 9; background-color: black; }
 
-/* description list drawn as a simple list of rows */
-.safety-list { display: grid; grid-template-columns: 35% 1fr; margin-bottom: 30px; }
-
+/* safety gear list (<dl>) as a Grid: item name, then what it does */
+.safety-list { display: grid; grid-template-columns: 35% 1fr; }
 .safety-list dt,
-.safety-list dd {
-  margin: 0;
-  padding: 10px 20px 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.safety-list dt { font-weight: 700; }
+.safety-list dd { margin: 0; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--border); }
+.safety-list dt { font-weight: bold; }
 
 
-/* 8. JOBS PAGE ============================================================ */
+/* 8. JOBS PAGE ============================================================= */
 
-/* Grid: the filter is a panel on top, the jobs are underneath */
-.filter-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
+/* Grid: the filter panel on top, the jobs below */
+.filter-layout { display: grid; gap: 20px; }
 
-/* the two filter groups sit side by side */
+/* the grey filter panel: the two groups side by side */
 .filters {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: 1fr 2fr;
   gap: 0 30px;
   padding: 0 20px 5px;
   border-radius: 6px;
   background-color: var(--grey-bg);
 }
 
-.filters-head {
-  grid-column: 1 / -1;
-  margin: 0 -20px 15px;
-  padding: 10px 20px;
-  border-radius: 6px 6px 0 0;
-  background-color: var(--border);
-  font-size: 1.3125rem;
-}
+/* the title goes across the whole panel (from the first line to the last) */
+.filters-head { grid-column: 1 / -1; margin: 0 -20px 15px; padding: 10px 20px; background-color: var(--border); font-size: 21px; }
 
-.filters-head [lang="hi"] { font-weight: 400; font-size: 0.85em; }
-
-.filter-group { min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
-.filter-group > legend { margin-bottom: 10px; padding: 0; font-size: 1.1875rem; font-weight: 700; }
-.filter-group > legend [lang="hi"] { font-weight: 400; color: var(--secondary); }
+.filter-group { margin: 0 0 20px; }
+.filter-group legend { margin-bottom: 10px; font-size: 19px; }
 .radios { display: flex; flex-direction: column; gap: 8px; }
 
-/* Adjacent sibling combinator: the second group (cities) has three columns */
-.filter-group + .filter-group .radios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Adjacent sibling (+): the second group (cities) has 3 columns */
+.filter-group + .filter-group .radios { display: grid; grid-template-columns: repeat(3, 1fr); }
 .filter-group + .filter-group .radio:first-child { grid-column: 1 / -1; }   /* "All cities" gets a full row */
 
 .radio { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .radio [lang="hi"] { color: var(--secondary); }
 
-/* :has() + :checked: the chosen choice is bold */
-.radio:has(input:checked) { font-weight: 700; }
+/* :has() + :checked — the chosen option is bold */
+.radio:has(input:checked) { font-weight: bold; }
 
-/* The filter: :has() checks which radio is ticked, and the attribute
-   selectors hide every job whose data-type / data-city does not match */
+/* THE FILTER (no JavaScript):
+   :has() checks which radio button is ticked, and the attribute selector
+   hides every job whose data-type / data-city does not match.
+   Read it right to left: "a job that is NOT in Mumbai, inside a page
+   where the Mumbai button is checked, is hidden". */
 main:has(#type-building:checked) .ad:not([data-type="building"]),
 main:has(#type-home:checked) .ad:not([data-type="home"]),
 main:has(#type-farm:checked) .ad:not([data-type="farm"]),
@@ -684,415 +482,272 @@ main:has(#city-ludhiana:checked) .ad:not([data-city="ludhiana"]) {
   display: none;
 }
 
-/* CSS counter: counts the jobs still shown (hidden ones are skipped) */
-.ads { counter-reset: shown; }
-.ad { counter-increment: shown; }
-.shown-count::before { content: counter(shown); }
+/* the list of jobs: a Grid with 2 columns,
+   and a CSS counter that counts the jobs that are still shown */
+.ads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  counter-reset: shown;                  /* start at 0 */
+}
 
+.ad { counter-increment: shown; }         /* +1 for each job that is shown */
+.shown-count::before { content: counter(shown); }   /* print the number */
+
+/* Flexbox "order": the "jobs shown" line is written after the jobs
+   (so the counter has counted them all) but shown above them */
 .ads-area { display: flex; flex-direction: column; }
-.jobs-found { order: -1; margin-bottom: 15px; font-weight: 700; }   /* written after the jobs, shown above */
-.jobs-found strong { text-decoration: underline; }
+.jobs-found { order: -1; margin-bottom: 15px; font-weight: bold; }
 
-/* Grid: jobs in two columns, each job in its own box */
-.ads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-
-.ad {
-  display: flex;
-  flex-direction: column;
-  padding: 18px 20px 20px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
+/* each job is a box */
+.ad { display: flex; flex-direction: column; padding: 18px 20px; border: 1px solid var(--border); border-radius: 6px; }
 .ad-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
-.ad h3 { margin: 0 0 5px; font-size: 1.5rem; }
-.ad .employer { margin: 0; color: var(--secondary); }
+.ad h3 { margin: 0 0 5px; }
+.employer { margin: 0; color: var(--secondary); }
 
-/* a small red tag */
-.urgent {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 2px 8px 3px;
-  background-color: #F4CDC6;
-  color: #2A0B06;
-  font-size: 1rem;
-  font-weight: 400;
-  vertical-align: 0.15em;
-}
+/* the small red "Urgent" label */
+.urgent { display: inline-block; margin-left: 6px; padding: 2px 8px; background-color: #F4CDC6; font-size: 16px; font-weight: normal; vertical-align: middle; }
 
-.wage { margin: 12px 0 10px; font-size: 1.5rem; font-weight: 700; }
+.wage { margin: 12px 0 10px; font-size: 24px; font-weight: bold; }
 .wage small,
-.wage del { font-size: 1.1875rem; font-weight: 400; color: var(--secondary); }
+.wage del { font-size: 19px; font-weight: normal; color: var(--secondary); }
 .wage ins { text-decoration: none; }
 
-.ad-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; margin-bottom: 10px; }
+/* Place / Time / For: a small Grid with 2 columns */
+.ad-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; margin-bottom: 10px; }
 .ad-facts dt { color: var(--secondary); }
 .ad-facts dd { margin: 0; }
 
-.ad-note { margin: 0 0 15px; color: var(--green); }
-.ad .btn { align-self: flex-start; }
+.ad-note { color: var(--green); }
+.ad .btn { align-self: flex-start; }      /* the Apply button keeps its own width */
 
 
-/* 9. TABLES AND QUESTIONS ================================================= */
-.table-wrap { margin: 0 0 30px; overflow-x: auto; }
-.table-wrap:focus-visible { outline: 3px solid var(--focus); }
+/* 9. TABLES AND QUESTIONS ================================================== */
 
-table { width: 100%; min-width: 560px; border-collapse: collapse; border-spacing: 0; }
-caption { margin-bottom: 15px; text-align: left; font-size: 1.3125rem; font-weight: 700; }
+/* on small phones a table can be scrolled sideways */
+.table-wrap { margin-bottom: 30px; overflow-x: auto; }
+
+table { width: 100%; min-width: 560px; border-collapse: collapse; }
+caption { margin-bottom: 15px; text-align: left; font-size: 21px; font-weight: bold; }
 
 th,
-td {
-  padding: 10px 20px 10px 0;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
+td { padding: 10px 20px 10px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 
-th { font-weight: 700; }
-th:last-child,
-td:last-child { padding-right: 0; }
-tfoot td { border-bottom: 0; font-size: 1rem; color: var(--secondary); }
+tfoot td { border-bottom: 0; font-size: 16px; color: var(--secondary); }
 
+/* helpline numbers are big; 112 is red */
 .helpline-table { min-width: 0; }
-.helpline-table .tel { font-size: 1.5rem; font-weight: 700; }
-.helpline-table .urgent-row th,
-.helpline-table .urgent-row .tel { color: var(--red); }
+.helpline-table .tel { font-size: 24px; font-weight: bold; }
+.urgent-row th,
+.urgent-row .tel { color: var(--red); }
 
-/* <details>: a blue question with a small triangle (drawn with clip-path) */
+/* questions that open and close (<details> and <summary>) */
 .faq details { margin-bottom: 20px; }
-
-.faq summary {
-  position: relative;
-  display: inline-block;
-  padding-left: 25px;
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-  cursor: pointer;
-  list-style: none;
-}
-
-.faq summary::-webkit-details-marker { display: none; }
-
-.faq summary::before {
-  content: "";
-  position: absolute;
-  top: 0.3em;
-  left: 0;
-  width: 12px;
-  height: 14px;
-  background-color: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);   /* pointing right */
-}
-
-.faq details[open] > summary::before {
-  width: 14px;
-  height: 12px;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);   /* pointing down */
-}
-
-.faq summary:hover { color: var(--link-hover); text-decoration-thickness: 3px; }
-.faq summary:focus-visible { outline: 3px solid transparent; background-color: var(--focus); color: var(--text); text-decoration: none; box-shadow: 0 -2px var(--focus), 0 4px var(--text); }
-
-.faq .answer {
-  margin-top: 10px;
-  padding: 15px 15px 1px 20px;
-  border-left: 5px solid var(--border);
-}
+.faq summary { color: var(--link); font-weight: bold; cursor: pointer; }
+.faq summary:hover { text-decoration: underline; }
+.faq .answer { margin-top: 10px; padding: 15px 15px 1px 20px; border-left: 5px solid var(--border); }
 
 
-/* 10. FORMS =============================================================== */
+/* 10. FORMS ================================================================ */
+
 fieldset { min-width: 0; margin: 0 0 30px; padding: 0; border: 0; }
-fieldset > legend { margin-bottom: 15px; padding: 0; font-size: 1.5rem; font-weight: 700; }
-fieldset.plain > legend { margin-bottom: 10px; font-size: 1.1875rem; }
-legend [lang="hi"] { font-size: 0.85em; font-weight: 400; color: var(--secondary); }
+legend { margin-bottom: 15px; padding: 0; font-size: 24px; font-weight: bold; }
+.plain legend { margin-bottom: 10px; font-size: 19px; }
+legend [lang="hi"] { font-weight: normal; color: var(--secondary); }
 
-/* Grid: two fields side by side */
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 30px; }
+/* Grid: two fields in each row */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 30px; }
 .field { display: flex; flex-direction: column; gap: 5px; }
-.field.full { grid-column: 1 / -1; }
-.field > label { font-weight: 700; }
+.full { grid-column: 1 / -1; }            /* this field takes the whole row */
+.field > label { font-weight: bold; }     /* > = only the field's own label */
 .req { color: var(--red); }
-.optional { font-weight: 400; color: var(--secondary); }
+.optional { font-weight: normal; color: var(--secondary); }
+.hint { margin: 0; }
 
-/* Flexbox "order": label, then hint, then error, then the box
-   (even though the HTML has the hint after the box) */
-.field > label { order: -3; }
-.field > .hint { order: -2; margin: 0; }
-.field > .error-msg { order: -1; }
-
-/* text boxes: a thick black border and square corners */
+/* text boxes: a thick black border */
 .form-control {
   width: 100%;
-  height: 2.5rem;
+  height: 40px;
   padding: 5px 8px;
   border: 2px solid var(--text);
-  border-radius: 0;
   background-color: var(--white);
-  color: var(--text);
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
 }
 
-textarea.form-control { height: auto; min-height: 7em; resize: vertical; }
+textarea.form-control { height: auto; resize: vertical; }
+
+/* :focus — a yellow outline on the box you are typing in */
+.form-control:focus { outline: 3px solid var(--focus); }
+
+/* ::placeholder — the grey example text inside an empty box */
 .form-control::placeholder { color: #6F777B; }
 
-/* Pseudo-class :focus: a yellow outline and a thicker border */
-.form-control:focus {
-  outline: 3px solid var(--focus);
-  outline-offset: 0;
-  box-shadow: inset 0 0 0 2px var(--text);
-}
+/* Attribute selector: wider spacing makes phone numbers easier to check */
+.form-control[type="tel"] { letter-spacing: 1px; }
 
-/* Attribute selectors: numbers are easier to check with wider spacing */
-.form-control[type="tel"],
-.form-control[inputmode="numeric"] { letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+/* ::file-selector-button — the "Choose file" button */
+input[type="file"] { max-width: 100%; }
+input[type="file"]::file-selector-button { margin-right: 12px; padding: 7px 12px; border: 0; background-color: var(--grey-bg); font-family: inherit; cursor: pointer; transition: background-color 0.2s; }
+input[type="file"]::file-selector-button:hover { background-color: var(--border); }
 
-/* Pseudo-element for the "Choose file" button */
-input[type="file"] { max-width: 100%; font: inherit; }
-
-input[type="file"]::file-selector-button {
-  margin-right: 12px;
-  padding: 7px 12px;
-  border: 0;
-  background-color: var(--grey-bg);
-  box-shadow: 0 2px 0 var(--grey-shadow);
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.1s;
-}
-
-input[type="file"]::file-selector-button:hover { background-color: #DBDAD9; }
-
+/* the ₹ box in front of the wage (Flexbox puts them side by side) */
 .input-group { display: flex; }
+.prefix { display: flex; align-items: center; padding: 0 10px; border: 2px solid var(--text); border-right: 0; background-color: var(--grey-bg); font-weight: bold; }
 
-.input-group .prefix {
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  border: 2px solid var(--text);
-  border-right: 0;
-  background-color: var(--grey-bg);
-  font-weight: 700;
-}
-
-/* big round radio buttons and square tick boxes, easy to tap.
-   appearance: none removes the browser's own small circle. */
+/* radio buttons and tick boxes */
 .options { display: flex; flex-wrap: wrap; gap: 15px 30px; }
-.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px 20px; }
+.choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px 20px; }
 
 .option,
 .choice-box,
 .consent { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 
+/* big radio buttons and tick boxes; accent-color makes them blue */
 .option input,
 .choice-box input,
-.consent input,
-.radio input {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  border: 2px solid var(--text);
-  background-color: var(--white);
-  cursor: pointer;
-}
+.consent input { flex-shrink: 0; width: 28px; height: 28px; margin: 0; accent-color: var(--brand); }
 
-/* Attribute selector: radio buttons are round */
-input[type="radio"] { border-radius: 50%; }
+.radio input { width: 22px; height: 22px; margin: 0; accent-color: var(--brand); }
 
-/* :checked: a black dot (radial gradient) or a tick (a small SVG picture) */
-input[type="radio"]:checked { background-image: radial-gradient(circle, var(--text) 0 10px, transparent 11px); }
+.choice-box [lang="hi"] { display: block; color: var(--secondary); }
 
-input[type="checkbox"]:checked {
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 20l7 7 15-15' fill='none' stroke='%230B0C0C' stroke-width='5'/%3E%3C/svg%3E") center / 100% no-repeat;
-}
-
-/* the small radio buttons in the job filter */
-.radio input { width: 24px; height: 24px; }
-.radio input:checked { background-image: radial-gradient(circle, var(--text) 0 5px, transparent 6px); }
-
-.option input:focus,
-.choice-box input:focus,
-.consent input:focus,
-.radio input:focus { outline: 3px solid transparent; box-shadow: 0 0 0 4px var(--focus); }
-
-.choice-box > span [lang="hi"] { display: block; color: var(--secondary); }
-
-/* :has() + :checked: the chosen answer is bold */
+/* :has() + :checked — the chosen answer is bold */
 .option:has(input:checked),
-.choice-box:has(input:checked) { font-weight: 700; }
+.choice-box:has(input:checked) { font-weight: bold; }
 
-/* Validation: only after the person has typed (:user-invalid) */
+/* VALIDATION (no JavaScript)
+   :user-invalid — a wrong answer gets a red border,
+   but only after the person has typed in the box */
 .form-control:user-invalid { border-color: var(--red); }
-.form-control:user-invalid:focus { box-shadow: inset 0 0 0 2px var(--red); }
 
-/* the whole question gets a red line on the left */
-.field:has(.form-control:user-invalid) {
-  padding-left: 15px;
-  border-left: 5px solid var(--red);
-}
+/* error messages stay hidden until the answer is wrong */
+.error-msg { display: none; margin: 0; color: var(--red); font-weight: bold; }
 
-.error-msg { display: none; margin: 0; color: var(--red); font-weight: 700; }
+/* General sibling (~): show the message that comes after the wrong box */
+.form-control:user-invalid ~ .error-msg { display: block; }
 
-/* General sibling combinator (~) and :has() show the message for a wrong answer */
-.form-control:user-invalid ~ .error-msg,
-.field:has(.form-control:user-invalid) > .error-msg { display: block; }
+/* :has(): the wage box sits inside the ₹ group, so its message is found this way */
+.field:has(.form-control:user-invalid) .error-msg { display: block; }
 
-.consent { align-items: flex-start; margin: 0 0 30px; }
-.consent > span { padding-top: 8px; }
-.form-actions { display: flex; flex-wrap: wrap; gap: 15px 20px; }
+.consent { align-items: flex-start; margin-bottom: 30px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 15px; }
 
-/* "You are applying for …": the :target pseudo-class shows only the note
-   whose id is in the address (for example register.html#apply-mason) */
+/* :target — all "You are applying for…" boxes are hidden; only the one whose
+   id is in the address (for example register.html#apply-painter) is shown */
 .applying { display: none; }
+.applying:target { display: block; margin-bottom: 30px; padding: 0 20px 15px; border: 5px solid var(--brand); }
 
-.applying:target {
-  display: block;
-  margin-bottom: 30px;
-  padding: 0 20px 15px;
-  border: 5px solid var(--brand);
-}
-
-/* ::before adds a blue title bar to the note */
+/* ::before adds a blue "Job you chose" title bar to that box */
 .applying:target::before {
   content: "Job you chose";
   display: block;
   margin: 0 -20px 15px;
-  padding: 5px 20px 8px;
+  padding: 5px 20px;
   background-color: var(--brand);
   color: var(--white);
-  font-weight: 700;
+  font-weight: bold;
 }
 
-.applying-job { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 15px; }
+.applying-job { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
 
-/* 11. VOICE FORMS (for people who cannot read or write) =================== */
+/* 11. VOICE FORMS (for people who cannot read or write) ==================== */
 
 /* a box with a blue border and a blue title bar */
-.voice-box {
-  margin: 0 0 30px;
-  padding: 0 20px 20px;
-  border: 5px solid var(--brand);
-}
+.voice-box { margin-bottom: 30px; padding: 0 20px 20px; border: 5px solid var(--brand); }
+.voice-box h2,
+.voice-box h3 { margin: 0 -20px 15px; padding: 8px 20px; background-color: var(--brand); color: var(--white); font-size: 21px; }
 
-/* :is() groups h2 and h3 */
-.voice-box > :is(h2, h3) {
-  margin: 0 -20px 15px;
-  padding: 8px 20px 10px;
-  background-color: var(--brand);
-  color: var(--white);
-  font-size: 1.3125rem;
-}
-
-.voice-hi { font-size: 1.3125rem; }
+.voice-hi { font-size: 21px; }
 .voice-steps { padding-left: 25px; }
 .voice-steps li { margin-bottom: 20px; }
-.voice-steps li::marker { font-weight: 700; }
-.voice-steps label,
-.step-text { display: block; margin-bottom: 8px; font-weight: 700; }
-.voice-steps .form-control { max-width: 16rem; }
+.voice-steps li::marker { font-weight: bold; }
+.voice-steps li > label,
+.step-text { display: block; margin-bottom: 8px; font-weight: bold; }
+.voice-steps .form-control { max-width: 260px; }
 .voice-note { margin: 0; color: var(--secondary); }
 
-/* Microphone button: a <label> for a hidden file input with "capture",
-   which opens the voice recorder on a phone */
+/* the real file input is hidden; its <label> is the mic button people tap */
 .voice-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.mic-wrap { display: grid; justify-items: start; gap: 8px; }
+.mic-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 
 .mic-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px 9px;
+  padding: 10px 16px;
   background-color: var(--brand);
-  box-shadow: 0 2px 0 var(--brand-dark);
   color: var(--white);
-  font-weight: 700;
+  font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.1s;
+  transition: background-color 0.2s;
 }
 
 .mic-btn:hover { background-color: var(--brand-dark); }
 .mic-btn .done { display: none; }
 
-/* a required file input is :valid once a recording is added, so the button turns green */
-.voice-input:valid + .mic-btn { background-color: var(--green); box-shadow: 0 2px 0 var(--green-shadow); }
+/* :valid + adjacent sibling (+) — the file input is "required", so it becomes
+   valid once a recording is added; then the mic button turns green and
+   "Tap and speak" changes to "✓ Recording added" */
+.voice-input:valid + .mic-btn { background-color: var(--green); }
 .voice-input:valid + .mic-btn .todo { display: none; }
 .voice-input:valid + .mic-btn .done { display: inline; }
-.voice-input:focus-visible + .mic-btn { background-color: var(--focus); box-shadow: 0 2px 0 var(--text); color: var(--text); }
-.mic-hint { font-size: 1rem; color: var(--secondary); }
+.voice-input:focus + .mic-btn { outline: 3px solid var(--focus); }
+
+.mic-hint { font-size: 16px; color: var(--secondary); }
 
 
-/* 12. HELP AND THANK-YOU PAGES ============================================ */
+/* 12. HELP AND THANK-YOU PAGES ============================================= */
+
 .map-frame { display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 20px; border: 1px solid var(--border); }
-.address-box h3 { font-size: 1.1875rem; }
+.address-box h3 { font-size: 19px; }
 
-/* the green confirmation "panel" */
-.panel {
-  margin-bottom: 30px;
-  padding: 30px 25px;
-  background-color: var(--green);
-  color: var(--white);
-  text-align: center;
-}
-
+/* the green "Thank you" box */
+.panel { margin-bottom: 30px; padding: 30px 25px; background-color: var(--green); color: var(--white); text-align: center; }
 .panel h1,
 .panel h1 [lang="hi"] { color: var(--white); }
 .panel .lead { margin: 0 auto; }
 
 
-/* 13. FOOTER ============================================================== */
+/* 13. FOOTER =============================================================== */
+
 .site-footer {
   margin-top: 30px;
   padding: 40px 0 25px;
   border-top: 6px solid var(--brand);
   background-color: var(--footer-bg);
   color: #E6E8EB;
-  font-size: 1rem;
+  font-size: 16px;
 }
 
-/* min(): 960px, or the screen width minus the side margins if that is smaller */
-.site-footer .container { width: min(var(--page), 100% - 2 * var(--gutter)); margin: 0 auto; }
+.site-footer .container { width: 92%; max-width: var(--page); margin: 0 auto; }
+
+/* Grid: 3 columns — about (twice as wide), pages, helplines */
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
 
 .site-footer h2,
-.foot-name {
-  margin: 0 0 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid rgb(255 255 255 / 0.2);
-  font-size: 1.3125rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
+.foot-name { margin: 0 0 20px; padding-bottom: 15px; border-bottom: 1px solid #4A5058; font-size: 21px; font-weight: bold; }
 
 .site-footer a { color: var(--white); }
-.site-footer a:hover { color: var(--white); }
-.site-footer a:focus-visible { color: var(--text); }
 .site-footer ul { margin: 0; padding: 0; list-style: none; }
 .site-footer li { margin-bottom: 10px; }
-.footer-helplines li { display: flex; justify-content: space-between; gap: 10px; }
-.footer-helplines a { font-weight: 700; }
 
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 5px 20px;
-  margin-top: 25px;
-  padding-top: 25px;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
-}
+/* each helpline: the name on the left, the number on the right */
+.footer-helplines li { display: flex; justify-content: space-between; }
+.footer-helplines a { font-weight: bold; }
 
+.footer-bottom { margin-top: 25px; padding-top: 25px; border-top: 1px solid #4A5058; }
 .footer-bottom p { margin: 0; }
 
 
-/* 14. ANIMATIONS ========================================================== */
+/* 14. ANIMATION ============================================================ */
 
-/* the tick on the thank-you page draws itself */
+/* the tick on the thank-you page draws itself:
+   the line is one dash (stroke-dasharray), pushed out of sight at the start
+   (stroke-dashoffset: 60), then the animation moves it back to 0 */
 @keyframes draw {
+  from { stroke-dashoffset: 60; }
   to { stroke-dashoffset: 0; }
 }
 
@@ -1103,72 +758,69 @@ input[type="checkbox"]:checked {
   fill: none;
   stroke: var(--white);
   stroke-width: 7;
-  stroke-linecap: square;
   stroke-dasharray: 60;
   stroke-dashoffset: 60;
-  animation: draw 0.6s 0.2s ease-out forwards;
+  animation: draw 0.6s ease-out 0.2s forwards;   /* name, time, speed, delay, keep the last frame */
 }
 
+/* people who turned off motion in their settings see the tick straight away */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .done-mark path { animation: none; stroke-dashoffset: 0; }
 }
 
 
-/* 15. SCREEN SIZES (responsive design) ==================================== */
+/* 15. TABLETS AND PHONES (responsive design) =============================== */
 
-/* bigger screens: wider margins and bigger headings */
-@media (min-width: 641px) {
-  :root { --gutter: 30px; }
-  h1 { font-size: 3rem; }
-  h2 { font-size: 2.25rem; }
-  h3 { font-size: 1.5rem; }
-  .lead { font-size: 1.5rem; }
-}
-
-/* tablets and phones: one column */
+/* screens 768px wide or less: everything in one column */
 @media (max-width: 768px) {
   .two-col,
-  .filter-layout,
   .filters,
   .ads,
-  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .need-list,
+  .footer-grid { grid-template-columns: 1fr; }
 
-  [aria-labelledby="how-title"] .simple-steps { grid-template-columns: minmax(0, 1fr); }
+  [aria-labelledby="how-title"] .simple-steps { grid-template-columns: 1fr; }
+  .choice-grid { grid-template-columns: 1fr 1fr; }
 
-  .page-head:has(.page-photo),
-  .masthead { display: block; }
+  .masthead,
+  .page-head:has(.page-photo) { display: block; }
 
   .page-photo,
-  .masthead .intro-art { max-width: 480px; margin-bottom: 20px; }
+  .intro-art { max-width: 480px; margin-bottom: 20px; }
 }
 
-/* phones */
+/* phones, 640px wide or less */
 @media (max-width: 640px) {
-  .header-inner { padding-top: 10px; padding-bottom: 10px; }
-  .brand-name { font-size: 1.3rem; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 27px; }
+  h3 { font-size: 21px; }
+  .lead { font-size: 19px; }
+  .brand-name { font-size: 20px; }
 
-  /* the menu becomes two columns, and the current page gets a line on the left */
-  .service-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; padding: 5px 0; }
-  .service-nav a { padding: 8px 0 8px 10px; border-bottom: 0; border-left: 5px solid transparent; }
+  /* the menu becomes two columns; the current page gets a line on the left */
+  .service-nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+  .service-nav a { padding: 8px 10px; border-bottom: 0; border-left: 5px solid transparent; }
   .service-nav a[aria-current="page"] { border-left-color: var(--brand); }
-
-  .form-grid,
-  .safety-list { grid-template-columns: minmax(0, 1fr); }
-  .safety-list dt { padding-bottom: 0; border-bottom: 0; }
-
-  table { font-size: 1rem; }
-  .ad-top { flex-wrap: wrap; }
 
   .page-head,
   .section,
   .thanks { padding: 20px 16px 5px; }
 
-  .filter-group + .filter-group .radios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid,
+  .safety-list { grid-template-columns: 1fr; }
+
+  .rights-list,
+  [aria-labelledby="how-title"] .checklist { columns: 1; }
+
+  .filter-group + .filter-group .radios { grid-template-columns: 1fr 1fr; }
+  .ad-top { flex-wrap: wrap; }
+  table { font-size: 16px; }
 }
 
 
-/* 16. PRINTING ============================================================ */
+/* 16. PRINTING ============================================================= */
+
 @media print {
   .service-nav,
   .phase-banner,
@@ -1178,13 +830,18 @@ input[type="checkbox"]:checked {
   .say,
   .filters { display: none; }
 
-  body { padding: 0; background-color: var(--white); }
+  body { padding: 0; background: white; }
+
   .site-header,
-  .masthead { background: none; color: var(--text); }
-  .site-header a { color: var(--text); }
-  .brand-mark { border-color: var(--text); }
+  .masthead { background: none; color: black; }
+
+  .site-header a { color: black; }
+  .brand-mark { border-color: black; }
+
   .page-head,
   .section,
   .thanks { box-shadow: none; }
-  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+
+  /* Attribute selector (^= means "starts with"): print the address of outside links */
+  a[href^="http"]::after { content: " (" attr(href) ")"; }
 }
